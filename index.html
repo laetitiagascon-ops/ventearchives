@@ -219,27 +219,26 @@
       rgba(26, 23, 19, 0.62) 100%);
   }
 
-  /* Les fragments se succèdent seuls et ne se répètent jamais : chacun
-     occupe la même cellule de grille, le dernier mot tombe en capitales.
-     La boucle ne touche que cette zone ; la ligne de contexte et le lien,
-     eux, sont là en permanence. */
+  /* Deux phrases entières, une seule taille, qui se remplacent en boucle.
+     Elles occupent la même cellule de grille, donc rien ne saute. Le lien,
+     lui, reste affiché : on doit pouvoir entrer à n'importe quelle seconde. */
   .hero-text {
     position: relative;
     text-align: center;
-    width: min(92vw, 940px);
+    width: min(92vw, 920px);
   }
 
   .sequence {
     display: grid;
     place-items: center;
-    min-height: clamp(5.5rem, 11vw, 9rem);
+    min-height: clamp(7rem, 13vw, 10.5rem);
   }
 
   .temps {
     grid-area: 1 / 1;
     opacity: 0;
     width: 100%;
-    animation: cycle 9s ease-in-out infinite;
+    animation: cycle 8s ease-in-out infinite;
   }
 
   .temps p.dit {
@@ -247,62 +246,32 @@
     font-weight: 400;
     color: #FFFFFF;
     margin: 0;
-    line-height: 1.04;
-    letter-spacing: -0.008em;
-    font-size: clamp(1.5rem, 3.6vw, 2.8rem);
-  }
-
-  /* Le mot de chute : seul, en capitales, deux fois plus grand. */
-  .temps-3 p.dit {
-    font-size: clamp(2.4rem, 7vw, 5.4rem);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+    line-height: 1.14;
+    letter-spacing: -0.006em;
+    font-size: clamp(1.7rem, 3.5vw, 2.85rem);
+    text-wrap: balance;
   }
 
   .temps-1 { animation-delay: 0s; }
-  .temps-2 { animation-delay: 3s; }
-  .temps-3 { animation-delay: 6s; }
+  .temps-2 { animation-delay: 4s; }
 
   @keyframes cycle {
     0%   { opacity: 0; transform: translateY(10px); }
-    4%   { opacity: 1; transform: none; }
-    29%  { opacity: 1; transform: none; }
-    34%  { opacity: 0; transform: translateY(-8px); }
+    5%   { opacity: 1; transform: none; }
+    44%  { opacity: 1; transform: none; }
+    50%  { opacity: 0; transform: translateY(-8px); }
     100% { opacity: 0; transform: translateY(10px); }
   }
 
-  /* La phrase entière n'apparaît que si le visiteur refuse le mouvement. */
-  .statique { display: none; }
-
+  /* Sans mouvement accepté, les deux phrases s'affichent l'une sous l'autre. */
   @media (prefers-reduced-motion: reduce) {
-    .temps { display: none; }
-    .sequence { min-height: 0; }
-    .statique {
-      display: block;
-      font-family: var(--display);
-      font-weight: 400;
-      color: #FFFFFF;
-      margin: 0;
-      line-height: 1.06;
-      font-size: clamp(1.6rem, 3.9vw, 3.1rem);
-      text-wrap: balance;
-      max-width: 18ch;
-      margin-inline: auto;
-    }
-  }
-
-  .hero p.sous {
-    margin: 22px auto 0;
-    max-width: 38ch;
-    color: rgba(255, 255, 255, 0.84);
-    font-size: 0.9375rem;
-    font-weight: 300;
-    line-height: 1.7;
+    .sequence { display: block; min-height: 0; }
+    .temps { opacity: 1; animation: none; margin-bottom: 18px; }
   }
 
   .cta {
     display: inline-block;
-    margin-top: 24px;
+    margin-top: 26px;
     text-decoration: none;
     color: #FFFFFF;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -821,12 +790,9 @@
   </div>
   <div class="hero-text">
     <div class="sequence">
-      <div class="temps temps-1" aria-hidden="true"><p class="dit">Le privilège</p></div>
-      <div class="temps temps-2" aria-hidden="true"><p class="dit">de bien connaître</p></div>
-      <div class="temps temps-3" aria-hidden="true"><p class="dit">les maisons.</p></div>
-      <h1 class="statique">Le privilège de bien connaître les maisons.</h1>
+      <div class="temps temps-1"><p class="dit">Le privilège de bien connaître les maisons.</p></div>
+      <div class="temps temps-2"><p class="dit">Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous.</p></div>
     </div>
-    <p class="sous">Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous.</p>
     <a class="cta" href="#ventes">Découvrir les ventes</a>
   </div>
 </section>
