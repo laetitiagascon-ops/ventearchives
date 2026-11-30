@@ -219,20 +219,27 @@
       rgba(26, 23, 19, 0.62) 100%);
   }
 
-  /* Les temps occupent la même cellule de grille : ils se remplacent sur
-     place, sans que rien ne saute. Le dernier reste, la page finit au repos. */
+  /* Les fragments se succèdent seuls et ne se répètent jamais : chacun
+     occupe la même cellule de grille, le dernier mot tombe en capitales.
+     La boucle ne touche que cette zone ; la ligne de contexte et le lien,
+     eux, sont là en permanence. */
   .hero-text {
     position: relative;
-    display: grid;
-    place-items: center;
     text-align: center;
     width: min(92vw, 940px);
+  }
+
+  .sequence {
+    display: grid;
+    place-items: center;
+    min-height: clamp(5.5rem, 11vw, 9rem);
   }
 
   .temps {
     grid-area: 1 / 1;
     opacity: 0;
     width: 100%;
+    animation: cycle 9s ease-in-out infinite;
   }
 
   .temps p.dit {
@@ -240,34 +247,54 @@
     font-weight: 400;
     color: #FFFFFF;
     margin: 0;
-    line-height: 1.06;
+    line-height: 1.04;
     letter-spacing: -0.008em;
+    font-size: clamp(1.5rem, 3.6vw, 2.8rem);
   }
 
-  .temps-1 p.dit { font-size: clamp(1.45rem, 3.2vw, 2.5rem); color: rgba(255,255,255,0.88); }
-  .temps-2 p.dit { font-size: clamp(2rem, 5.2vw, 4rem); letter-spacing: 0.005em; }
-
-  .hero h1 {
-    font-family: var(--display);
-    font-weight: 400;
-    color: #FFFFFF;
-    margin: 0;
-    line-height: 1.06;
-    letter-spacing: -0.008em;
-    font-size: clamp(1.6rem, 3.9vw, 3.1rem);
-    text-wrap: balance;
-    max-width: 18ch;
-    margin-inline: auto;
+  /* Le mot de chute : seul, en capitales, deux fois plus grand. */
+  .temps-3 p.dit {
+    font-size: clamp(2.4rem, 7vw, 5.4rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
-  @media (max-width: 520px) {
-    .hero h1 { font-size: clamp(1.45rem, 6.6vw, 2rem); }
+  .temps-1 { animation-delay: 0s; }
+  .temps-2 { animation-delay: 3s; }
+  .temps-3 { animation-delay: 6s; }
+
+  @keyframes cycle {
+    0%   { opacity: 0; transform: translateY(10px); }
+    4%   { opacity: 1; transform: none; }
+    29%  { opacity: 1; transform: none; }
+    34%  { opacity: 0; transform: translateY(-8px); }
+    100% { opacity: 0; transform: translateY(10px); }
+  }
+
+  /* La phrase entière n'apparaît que si le visiteur refuse le mouvement. */
+  .statique { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .temps { display: none; }
+    .sequence { min-height: 0; }
+    .statique {
+      display: block;
+      font-family: var(--display);
+      font-weight: 400;
+      color: #FFFFFF;
+      margin: 0;
+      line-height: 1.06;
+      font-size: clamp(1.6rem, 3.9vw, 3.1rem);
+      text-wrap: balance;
+      max-width: 18ch;
+      margin-inline: auto;
+    }
   }
 
   .hero p.sous {
-    margin: 24px auto 0;
-    max-width: 34ch;
-    color: rgba(255, 255, 255, 0.82);
+    margin: 22px auto 0;
+    max-width: 38ch;
+    color: rgba(255, 255, 255, 0.84);
     font-size: 0.9375rem;
     font-weight: 300;
     line-height: 1.7;
@@ -275,7 +302,7 @@
 
   .cta {
     display: inline-block;
-    margin-top: 26px;
+    margin-top: 24px;
     text-decoration: none;
     color: #FFFFFF;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -288,29 +315,6 @@
   }
 
   .cta:hover { border-bottom-color: #FFFFFF; }
-
-  /* Deux phrases qui passent, puis la troisième qui reste. */
-  .temps-1 { animation: passe 3.1s ease forwards .25s; }
-  .temps-2 { animation: passe 3.1s ease forwards 3.05s; }
-  .temps-3 { animation: reste 1.1s ease forwards 5.95s; }
-
-  @keyframes passe {
-    0%   { opacity: 0; transform: translateY(12px); }
-    16%  { opacity: 1; transform: none; }
-    80%  { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-10px); }
-  }
-
-  @keyframes reste {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* Sans mouvement, on ne joue rien : la phrase finale est là d'emblée. */
-  @media (prefers-reduced-motion: reduce) {
-    .temps-1, .temps-2 { display: none; }
-    .temps-3 { opacity: 1; animation: none; }
-  }
 
   /* ================= images ================= */
 
@@ -816,17 +820,14 @@
     </video>
   </div>
   <div class="hero-text">
-    <div class="temps temps-1" aria-hidden="true">
-      <p class="dit">Le privilège</p>
+    <div class="sequence">
+      <div class="temps temps-1" aria-hidden="true"><p class="dit">Le privilège</p></div>
+      <div class="temps temps-2" aria-hidden="true"><p class="dit">de bien connaître</p></div>
+      <div class="temps temps-3" aria-hidden="true"><p class="dit">les maisons.</p></div>
+      <h1 class="statique">Le privilège de bien connaître les maisons.</h1>
     </div>
-    <div class="temps temps-2" aria-hidden="true">
-      <p class="dit">de bien connaître les maisons.</p>
-    </div>
-    <div class="temps temps-3">
-      <h1>Le privilège de bien connaître les maisons.</h1>
-      <p class="sous">Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous.</p>
-      <a class="cta" href="#ventes">Découvrir les ventes</a>
-    </div>
+    <p class="sous">Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous.</p>
+    <a class="cta" href="#ventes">Découvrir les ventes</a>
   </div>
 </section>
 
