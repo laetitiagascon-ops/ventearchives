@@ -199,11 +199,12 @@
     inset: 0;
   }
 
-  .hero-media img {
+  .hero-media img,
+  .hero-media video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 42%;
+    object-position: 50% 45%;
     display: block;
   }
 
@@ -767,7 +768,10 @@
 
 <section class="hero">
   <div class="hero-media">
-    <img src="img/hero-large.jpg" alt="" width="2000" height="1250">
+    <video id="hero-video" poster="img/hero-large-poster.jpg" muted loop playsinline preload="auto"
+           aria-label="Un ascenseur vitré monte dans un atrium de bois et de pierre">
+      <source src="img/hero-large.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="hero-text">
     <h1>
@@ -863,7 +867,7 @@
 (function () {
   "use strict";
 
-  /* Médias : img/hero-large.jpg, img/bande.jpg, img/logo.png, et img/m-<id>.jpg
+  /* Médias : img/hero-large.mp4 + son affiche, img/bande.jpg, img/logo.png, et img/m-<id>.jpg
      pour chaque vente qui porte une photographie. */
 
   // La date du jour est lue à l'ouverture de la page, jamais figée : un statut
@@ -1199,6 +1203,15 @@
       "Merci — l'inscription ouvrira avec la première lettre.";
     e.target.reset();
   });
+
+  /* Le fond du hero ne démarre que si le mouvement est accepté. Sinon
+     l'affiche reste : la première image de la vidéo, donc rien ne manque. */
+  var fond = document.getElementById("hero-video");
+  if (fond && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fond.autoplay = true;
+    var essai = fond.play();
+    if (essai && essai.catch) { essai.catch(function () {}); }
+  }
 
   /* un seul menu d'agenda ouvert à la fois */
   document.addEventListener("click", function (e) {
