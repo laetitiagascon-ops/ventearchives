@@ -219,37 +219,54 @@
       rgba(26, 23, 19, 0.62) 100%);
   }
 
+  /* Les temps occupent la même cellule de grille : ils se remplacent sur
+     place, sans que rien ne saute. Le dernier reste, la page finit au repos. */
   .hero-text {
     position: relative;
+    display: grid;
+    place-items: center;
     text-align: center;
-    max-width: min(90vw, 880px);
+    width: min(92vw, 940px);
   }
+
+  .temps {
+    grid-area: 1 / 1;
+    opacity: 0;
+    width: 100%;
+  }
+
+  .temps p.dit {
+    font-family: var(--display);
+    font-weight: 400;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.06;
+    letter-spacing: -0.008em;
+  }
+
+  .temps-1 p.dit { font-size: clamp(1.45rem, 3.2vw, 2.5rem); color: rgba(255,255,255,0.88); }
+  .temps-2 p.dit { font-size: clamp(2.6rem, 7.6vw, 6rem); letter-spacing: 0.01em; }
 
   .hero h1 {
     font-family: var(--display);
     font-weight: 400;
     color: #FFFFFF;
     margin: 0;
-    line-height: 1.04;
+    line-height: 1.06;
     letter-spacing: -0.008em;
-    /* Chaque phrase doit tenir sur une ligne : c'est elle l'unité, pas le mot. */
     font-size: clamp(1.75rem, 4.4vw, 3.5rem);
     text-wrap: nowrap;
   }
 
   .hero h1 span { display: block; }
+  .hero h1 .second { color: rgba(255, 255, 255, 0.72); }
 
   @media (max-width: 520px) {
     .hero h1 { text-wrap: balance; font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
   }
 
-  .hero h1 .second {
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .hero p {
-    position: relative;
-    margin: 26px auto 0;
+  .hero p.sous {
+    margin: 24px auto 0;
     max-width: 34ch;
     color: rgba(255, 255, 255, 0.82);
     font-size: 0.9375rem;
@@ -259,8 +276,7 @@
 
   .cta {
     display: inline-block;
-    position: relative;
-    margin-top: 28px;
+    margin-top: 26px;
     text-decoration: none;
     color: #FFFFFF;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -274,20 +290,27 @@
 
   .cta:hover { border-bottom-color: #FFFFFF; }
 
-  /* La séquence : chaque bloc arrive à son tour, puis plus rien ne bouge. */
-  .depose { opacity: 0; animation: depose .9s ease forwards; }
-  .depose-1 { animation-delay: .15s; }
-  .depose-2 { animation-delay: 1.05s; }
-  .depose-3 { animation-delay: 1.75s; }
-  .depose-4 { animation-delay: 2.05s; }
+  /* Deux phrases qui passent, puis la troisième qui reste. */
+  .temps-1 { animation: passe 3.1s ease forwards .25s; }
+  .temps-2 { animation: passe 3.1s ease forwards 3.05s; }
+  .temps-3 { animation: reste 1.1s ease forwards 5.95s; }
 
-  @keyframes depose {
-    from { opacity: 0; transform: translateY(14px); }
+  @keyframes passe {
+    0%   { opacity: 0; transform: translateY(12px); }
+    16%  { opacity: 1; transform: none; }
+    80%  { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  @keyframes reste {
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: none; }
   }
 
+  /* Sans mouvement, on ne joue rien : la phrase finale est là d'emblée. */
   @media (prefers-reduced-motion: reduce) {
-    .depose { opacity: 1; animation: none; }
+    .temps-1, .temps-2 { display: none; }
+    .temps-3 { opacity: 1; animation: none; }
   }
 
   /* ================= images ================= */
@@ -475,8 +498,8 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(30px, 3.4vw, 50px) clamp(24px, 2.8vw, 44px);
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(26px, 3vw, 42px) clamp(20px, 2.4vw, 34px);
   }
 
   /* Sans visuel, c'est le filet qui tient la grille — un index, pas des boîtes. */
@@ -510,7 +533,7 @@
   .card h3 {
     font-family: var(--display);
     font-weight: 400;
-    font-size: 1.6875rem;
+    font-size: 1.3125rem;
     line-height: 1.15;
     margin: 0;
     letter-spacing: 0.01em;
@@ -694,6 +717,10 @@
 
   /* ================= responsive ================= */
 
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
   @media (max-width: 1000px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
     .site-foot { grid-template-columns: 1fr 1fr; }
@@ -774,12 +801,17 @@
     </video>
   </div>
   <div class="hero-text">
-    <h1>
-      <span class="depose depose-1">Les belles pièces.</span>
-      <span class="second depose depose-2">Les bonnes adresses.</span>
-    </h1>
-    <p class="depose depose-3">Toutes les ventes d'archives à Paris et en ligne, réunies au même endroit.</p>
-    <a class="cta depose depose-4" href="#ventes">Découvrir les ventes</a>
+    <div class="temps temps-1" aria-hidden="true">
+      <p class="dit">Les plus belles ventes de Paris</p>
+    </div>
+    <div class="temps temps-2" aria-hidden="true">
+      <p class="dit">ne s'annoncent nulle part.</p>
+    </div>
+    <div class="temps temps-3">
+      <h1><span>Les belles pièces.</span><span class="second">Les bonnes adresses.</span></h1>
+      <p class="sous">Toutes les ventes d'archives à Paris et en ligne, réunies au même endroit.</p>
+      <a class="cta" href="#ventes">Découvrir les ventes</a>
+    </div>
   </div>
 </section>
 
