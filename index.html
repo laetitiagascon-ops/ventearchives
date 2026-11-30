@@ -219,59 +219,53 @@
       rgba(26, 23, 19, 0.62) 100%);
   }
 
-  /* Deux phrases entières, une seule taille, qui se remplacent en boucle.
-     Elles occupent la même cellule de grille, donc rien ne saute. Le lien,
-     lui, reste affiché : on doit pouvoir entrer à n'importe quelle seconde. */
+  /* Prompteur : les mots arrivent un à un, en très grand. La phrase tient
+     la pose, s'efface, et la suivante se construit de la même façon. */
   .hero-text {
     position: relative;
     text-align: center;
-    width: min(92vw, 920px);
+    width: min(94vw, 1150px);
   }
 
   .sequence {
     display: grid;
     place-items: center;
-    min-height: clamp(7rem, 13vw, 10.5rem);
+    min-height: clamp(9rem, 22vw, 17rem);
   }
 
-  .temps {
-    grid-area: 1 / 1;
-    opacity: 0;
-    width: 100%;
-    animation: cycle 8s ease-in-out infinite;
-  }
-
-  .temps p.dit {
+  .dit {
     font-family: var(--display);
     font-weight: 400;
     color: #FFFFFF;
     margin: 0;
-    line-height: 1.14;
-    letter-spacing: -0.006em;
-    font-size: clamp(1.7rem, 3.5vw, 2.85rem);
-    text-wrap: balance;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    font-size: clamp(2.1rem, 5.4vw, 4.6rem);
+    transition: opacity .5s ease;
   }
 
-  .temps-1 { animation-delay: 0s; }
-  .temps-2 { animation-delay: 4s; }
+  .dit.sort { opacity: 0; }
 
-  @keyframes cycle {
-    0%   { opacity: 0; transform: translateY(10px); }
-    5%   { opacity: 1; transform: none; }
-    44%  { opacity: 1; transform: none; }
-    50%  { opacity: 0; transform: translateY(-8px); }
-    100% { opacity: 0; transform: translateY(10px); }
+  .mot {
+    display: inline-block;
+    margin-right: 0.24em;
+    opacity: 0;
+    transform: translateY(0.3em);
+    transition: opacity .45s ease, transform .45s ease;
   }
 
-  /* Sans mouvement accepté, les deux phrases s'affichent l'une sous l'autre. */
+  .mot.vu { opacity: 1; transform: none; }
+
+  /* Sans mouvement accepté, les deux phrases sont écrites, entières et fixes. */
   @media (prefers-reduced-motion: reduce) {
     .sequence { display: block; min-height: 0; }
-    .temps { opacity: 1; animation: none; margin-bottom: 18px; }
+    .dit { opacity: 1 !important; }
+    .mot { opacity: 1 !important; transform: none !important; }
   }
 
   .cta {
     display: inline-block;
-    margin-top: 26px;
+    margin-top: 30px;
     text-decoration: none;
     color: #FFFFFF;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -790,8 +784,8 @@
   </div>
   <div class="hero-text">
     <div class="sequence">
-      <div class="temps temps-1"><p class="dit">Le privilège de bien connaître les maisons.</p></div>
-      <div class="temps temps-2"><p class="dit">Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous.</p></div>
+      <p class="dit" id="prompteur"></p>
+      <p class="dit" id="prompteur-fixe" hidden></p>
     </div>
     <a class="cta" href="#ventes">Découvrir les ventes</a>
   </div>
@@ -1234,6 +1228,54 @@
       "Merci — l'inscription ouvrira avec la première lettre.";
     e.target.reset();
   });
+
+  /* ------------------------ prompteur --------------------------- */
+
+  var PHRASES = [
+    "Le privilège de bien connaître les maisons.",
+    "Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous."
+  ];
+
+  var MOT = 130;     // délai entre deux mots
+  var POSE = 2300;   // temps de lecture une fois la phrase écrite
+  var SORTIE = 600;  // effacement
+
+  function ecrire(hote, phrase) {
+    hote.innerHTML = "";
+    phrase.split(" ").forEach(function (m) {
+      var sp = document.createElement("span");
+      sp.className = "mot";
+      sp.textContent = m;
+      hote.appendChild(sp);
+    });
+    return hote.querySelectorAll(".mot");
+  }
+
+  var prompteur = document.getElementById("prompteur");
+  var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prompteur && calme) {
+    // Pas d'animation : les deux phrases sont écrites, l'une sous l'autre.
+    var fixe = document.getElementById("prompteur-fixe");
+    ecrire(prompteur, PHRASES[0]);
+    fixe.hidden = false;
+    ecrire(fixe, PHRASES[1]);
+  } else if (prompteur) {
+    var rang = 0;
+    (function tour() {
+      var mots = ecrire(prompteur, PHRASES[rang]);
+      prompteur.classList.remove("sort");
+      mots.forEach(function (m, i) {
+        setTimeout(function () { m.classList.add("vu"); }, 60 + i * MOT);
+      });
+      var ecrit = 60 + mots.length * MOT;
+      setTimeout(function () { prompteur.classList.add("sort"); }, ecrit + POSE);
+      setTimeout(function () {
+        rang = (rang + 1) % PHRASES.length;
+        tour();
+      }, ecrit + POSE + SORTIE);
+    })();
+  }
 
   /* Le fond du hero ne démarre que si le mouvement est accepté. Sinon
      l'affiche reste : la première image de la vidéo, donc rien ne manque. */
