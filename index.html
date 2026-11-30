@@ -1226,10 +1226,20 @@
     burger.setAttribute("aria-expanded", String(open));
   });
 
+  /* L'inscription est remise à Substack par son propre point d'entrée :
+     pas de serveur, pas de clé, et ça marchera à la seconde où la
+     publication existera. Tant qu'elle n'existe pas, le lien rend un 404,
+     d'où le message qui l'annonce plutôt que de faire semblant. */
+  var LETTRE = "https://ventearchives.substack.com/subscribe";
+
   document.getElementById("news-form").addEventListener("submit", function (e) {
     e.preventDefault();
+    var champ = document.getElementById("news-mail");
+    var mail = champ.value.trim();
+    if (!mail) { champ.focus(); return; }
+    window.open(LETTRE + "?email=" + encodeURIComponent(mail), "_blank", "noopener");
     document.getElementById("news-ack").textContent =
-      "Merci — l'inscription ouvrira avec la première lettre.";
+      "Terminez l'inscription dans l'onglet qui vient de s'ouvrir.";
     e.target.reset();
   });
 
