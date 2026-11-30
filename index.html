@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Le guide independant des ventes d archives, ventes presse et ventes privees a Paris et en ligne.">
+<meta name="description" content="Les ventes privees et d archives des maisons de mode, selectionnees pour vous.">
 <style>html{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Vente Archives</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,48 +219,53 @@
       rgba(26, 23, 19, 0.62) 100%);
   }
 
+  /* Prompteur : les mots arrivent un à un, en très grand. La phrase tient
+     la pose, s'efface, et la suivante se construit de la même façon. */
   .hero-text {
     position: relative;
     text-align: center;
-    max-width: min(90vw, 880px);
+    width: min(94vw, 1150px);
   }
 
-  .hero h1 {
+  .sequence {
+    display: grid;
+    place-items: center;
+    min-height: clamp(9rem, 22vw, 17rem);
+  }
+
+  .dit {
     font-family: var(--display);
     font-weight: 400;
     color: #FFFFFF;
     margin: 0;
-    line-height: 1.04;
-    letter-spacing: -0.008em;
-    /* Chaque phrase doit tenir sur une ligne : c'est elle l'unité, pas le mot. */
-    font-size: clamp(1.75rem, 4.4vw, 3.5rem);
-    text-wrap: nowrap;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    font-size: clamp(2.1rem, 5.4vw, 4.6rem);
+    transition: opacity .5s ease;
   }
 
-  .hero h1 span { display: block; }
+  .dit.sort { opacity: 0; }
 
-  @media (max-width: 520px) {
-    .hero h1 { text-wrap: balance; font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
+  .mot {
+    display: inline-block;
+    margin-right: 0.24em;
+    opacity: 0;
+    transform: translateY(0.3em);
+    transition: opacity .45s ease, transform .45s ease;
   }
 
-  .hero h1 .second {
-    color: rgba(255, 255, 255, 0.72);
-  }
+  .mot.vu { opacity: 1; transform: none; }
 
-  .hero p {
-    position: relative;
-    margin: 26px auto 0;
-    max-width: 34ch;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.9375rem;
-    font-weight: 300;
-    line-height: 1.7;
+  /* Sans mouvement accepté, les deux phrases sont écrites, entières et fixes. */
+  @media (prefers-reduced-motion: reduce) {
+    .sequence { display: block; min-height: 0; }
+    .dit { opacity: 1 !important; }
+    .mot { opacity: 1 !important; transform: none !important; }
   }
 
   .cta {
     display: inline-block;
-    position: relative;
-    margin-top: 28px;
+    margin-top: 30px;
     text-decoration: none;
     color: #FFFFFF;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
@@ -273,22 +278,6 @@
   }
 
   .cta:hover { border-bottom-color: #FFFFFF; }
-
-  /* La séquence : chaque bloc arrive à son tour, puis plus rien ne bouge. */
-  .depose { opacity: 0; animation: depose .9s ease forwards; }
-  .depose-1 { animation-delay: .15s; }
-  .depose-2 { animation-delay: 1.05s; }
-  .depose-3 { animation-delay: 1.75s; }
-  .depose-4 { animation-delay: 2.05s; }
-
-  @keyframes depose {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .depose { opacity: 1; animation: none; }
-  }
 
   /* ================= images ================= */
 
@@ -364,13 +353,17 @@
   .plate[data-ton="maison"]  { background: #D9D1C1; }
 
   /* bande pleine largeur : respiration entre les deux sections */
+  /* La boîte prend le rapport exact de l'image : sans ça le navigateur
+     rognait le bas et coupait l'escalier en plein milieu. */
   .band { margin: 0; }
   .band img {
     display: block;
     width: 100%;
-    height: clamp(200px, 32vw, 400px);
+    height: auto;
+    aspect-ratio: 3 / 1;
     object-fit: cover;
-    object-position: 50% 42%;
+    max-height: 420px;
+    object-position: 50% 50%;
   }
 
   /* ================= filtres ================= */
@@ -475,8 +468,8 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(30px, 3.4vw, 50px) clamp(24px, 2.8vw, 44px);
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(26px, 3vw, 42px) clamp(20px, 2.4vw, 34px);
   }
 
   /* Sans visuel, c'est le filet qui tient la grille — un index, pas des boîtes. */
@@ -510,7 +503,7 @@
   .card h3 {
     font-family: var(--display);
     font-weight: 400;
-    font-size: 1.6875rem;
+    font-size: 1.3125rem;
     line-height: 1.15;
     margin: 0;
     letter-spacing: 0.01em;
@@ -520,6 +513,22 @@
   .meta { font-size: 0.8125rem; color: var(--ink-70); font-weight: 300; }
   .meta .dates { color: var(--bordeaux); font-weight: 400; font-variant-numeric: tabular-nums; }
   .place { font-size: 0.8125rem; color: var(--ink-45); font-weight: 300; }
+
+  /* Le compte à rebours : en jours, et en bordeaux quand l'échéance approche. */
+  .compte {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-45);
+  }
+
+  .compte.urgent { color: var(--bordeaux); }
+
+  .u-type .compte { margin: 0 0 0 10px; }
 
   .actions {
     display: flex;
@@ -694,6 +703,10 @@
 
   /* ================= responsive ================= */
 
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
   @media (max-width: 1000px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
     .site-foot { grid-template-columns: 1fr 1fr; }
@@ -774,12 +787,11 @@
     </video>
   </div>
   <div class="hero-text">
-    <h1>
-      <span class="depose depose-1">Les belles pièces.</span>
-      <span class="second depose depose-2">Les bonnes adresses.</span>
-    </h1>
-    <p class="depose depose-3">Toutes les ventes d'archives à Paris et en ligne, réunies au même endroit.</p>
-    <a class="cta depose depose-4" href="#ventes">Découvrir les ventes</a>
+    <div class="sequence">
+      <p class="dit" id="prompteur"></p>
+      <p class="dit" id="prompteur-fixe" hidden></p>
+    </div>
+    <a class="cta" href="#ventes">Découvrir les ventes</a>
   </div>
 </section>
 
@@ -970,6 +982,19 @@
     return { text: "En cours", now: true };
   }
 
+  /* ------------------------- décompte --------------------------- */
+
+  // Les organisateurs n'annoncent pas d'heure : le compte se tient en jours,
+  // jamais en heures, sous peine d'inventer une précision qui n'existe pas.
+  function decompte(sale) {
+    var d = days(TODAY, parse(sale.start));
+    if (d > 1)  return { texte: "J\u2212" + d, urgent: d <= 3 };
+    if (d === 1) return { texte: "Demain", urgent: true };
+    if (d === 0) return { texte: "Aujourd'hui", urgent: true };
+    if (sale.end && days(TODAY, parse(sale.end)) === 0) return { texte: "Dernier jour", urgent: true };
+    return { texte: "En cours", urgent: true };
+  }
+
   /* -------------------------- agenda ---------------------------- */
 
   function ymd(d) {
@@ -1090,6 +1115,9 @@
         '<span class="meta">' + (sale.type === "enligne" ? "Vente en ligne" : "Vente en boutique") +
           ' · <span class="dates">' + range(sale) + '</span></span>' +
         '<span class="place">' + where + '</span>' +
+        (function (c) {
+          return '<span class="compte' + (c.urgent ? " urgent" : "") + '">' + c.texte + '</span>';
+        })(decompte(sale)) +
         '<div class="actions">' +
           '<a class="see" href="' + href + '">Voir la vente</a>' +
           agenda(sale) +
@@ -1121,7 +1149,8 @@
       li.innerHTML =
         '<span class="u-date">' + shortRange(s) + '</span>' +
         '<span class="u-brand">' + s.brand + '</span>' +
-        '<span class="u-type">' + (s.type === "enligne" ? "En ligne" : "Boutique") + ' · ' + s.cat + '</span>' +
+        '<span class="u-type">' + (s.type === "enligne" ? "En ligne" : "Boutique") + ' · ' + s.cat +
+          ' <span class="compte' + (decompte(s).urgent ? " urgent" : "") + '">' + decompte(s).texte + '</span></span>' +
         agenda(s);
       upList.appendChild(li);
     });
@@ -1203,6 +1232,54 @@
       "Merci — l'inscription ouvrira avec la première lettre.";
     e.target.reset();
   });
+
+  /* ------------------------ prompteur --------------------------- */
+
+  var PHRASES = [
+    "Le privilège de bien connaître les maisons.",
+    "Les ventes privées et d'archives des maisons de mode, sélectionnées pour vous."
+  ];
+
+  var MOT = 130;     // délai entre deux mots
+  var POSE = 2300;   // temps de lecture une fois la phrase écrite
+  var SORTIE = 600;  // effacement
+
+  function ecrire(hote, phrase) {
+    hote.innerHTML = "";
+    phrase.split(" ").forEach(function (m) {
+      var sp = document.createElement("span");
+      sp.className = "mot";
+      sp.textContent = m;
+      hote.appendChild(sp);
+    });
+    return hote.querySelectorAll(".mot");
+  }
+
+  var prompteur = document.getElementById("prompteur");
+  var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prompteur && calme) {
+    // Pas d'animation : les deux phrases sont écrites, l'une sous l'autre.
+    var fixe = document.getElementById("prompteur-fixe");
+    ecrire(prompteur, PHRASES[0]);
+    fixe.hidden = false;
+    ecrire(fixe, PHRASES[1]);
+  } else if (prompteur) {
+    var rang = 0;
+    (function tour() {
+      var mots = ecrire(prompteur, PHRASES[rang]);
+      prompteur.classList.remove("sort");
+      mots.forEach(function (m, i) {
+        setTimeout(function () { m.classList.add("vu"); }, 60 + i * MOT);
+      });
+      var ecrit = 60 + mots.length * MOT;
+      setTimeout(function () { prompteur.classList.add("sort"); }, ecrit + POSE);
+      setTimeout(function () {
+        rang = (rang + 1) % PHRASES.length;
+        tour();
+      }, ecrit + POSE + SORTIE);
+    })();
+  }
 
   /* Le fond du hero ne démarre que si le mouvement est accepté. Sinon
      l'affiche reste : la première image de la vidéo, donc rien ne manque. */
