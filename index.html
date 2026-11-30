@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Le guide independant des ventes d archives, ventes presse et ventes privees a Paris et en ligne.">
+<style>html{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Vente Archives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@300;400;500&display=swap">
+<style>
+  :root {
+    /* ---- palette ---- */
+    --chalk:      #F3F0E9;
+    --chalk-deep: #EAE6DC;
+    --ink:        #25231F;
+    --ink-70:     #5C584F;
+    --ink-45:     #8C877C;
+    --stone:      #B7A58A;
+    --stone-soft: #DED6C7;
+    --bordeaux:   #6A302C;
+
+    /* ---- type ---- */
+    --display: "Gloock", "Times New Roman", Times, serif;
+    --ui: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    /* ---- mesures ---- */
+    --gutter: clamp(20px, 5vw, 64px);
+    --rule: 1px solid var(--stone-soft);
+
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: var(--ui);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible { outline: 1px solid var(--bordeaux); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ================= bandeau prototype ================= */
+
+  .proto {
+    background: var(--chalk-deep);
+    border-bottom: var(--rule);
+    color: var(--ink-70);
+    text-align: center;
+    padding: 9px var(--gutter);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ================= en-tête ================= */
+
+  .site-head {
+    border-bottom: var(--rule);
+    padding: 26px var(--gutter) 22px;
+  }
+
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .wordmark {
+    display: inline-block;
+    line-height: 0;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .wordmark img {
+    display: block;
+    height: 44px;
+    width: auto;
+  }
+
+  .foot-brand .wordmark img { height: 58px; }
+
+  @media (max-width: 760px) {
+    .wordmark img { height: 34px; }
+  }
+
+  .nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: var(--ink-70);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="true"] { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--stone);
+    padding-bottom: 4px;
+    min-width: 168px;
+  }
+
+  .search svg { flex: none; stroke: var(--ink-45); }
+
+  .search input {
+    border: 0;
+    background: none;
+    font-family: var(--ui);
+    font-size: 0.8125rem;
+    color: var(--ink);
+    width: 100%;
+    padding: 2px 0;
+  }
+
+  .search input::placeholder { color: var(--ink-45); }
+  .search input:focus { outline: none; }
+  .search:focus-within { border-bottom-color: var(--bordeaux); }
+
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 6px;
+    cursor: pointer;
+  }
+
+  /* Le panneau n'existe qu'en petit écran : masqué par défaut à toute largeur. */
+  .head-panel {
+    display: none;
+    padding-top: 24px;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .burger span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--ink);
+    margin: 5px 0;
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ================= hero ================= */
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(48px, 8vw, 104px) var(--gutter) clamp(44px, 7vw, 88px);
+    border-bottom: var(--rule);
+  }
+
+  .hero-text { max-width: 34ch; }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.3vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    margin: 0;
+  }
+
+  /* Chaque phrase tient sa ligne : sans ça, « Les » reste seul. */
+  .hero h1 span { display: block; }
+  .hero h1 .second { color: var(--ink-70); }
+
+  .hero p {
+    margin: 22px 0 0;
+    max-width: 38ch;
+    color: var(--ink-70);
+    font-size: 0.9375rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 5px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .cta:hover { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+
+  /* ================= images ================= */
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--stone-soft);
+  }
+
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(37, 35, 31, 0.07);
+    pointer-events: none;
+  }
+
+  .frame img,
+  .frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-width: 100%;
+  }
+
+  .frame.is-empty img { display: none; }
+
+  .hero .frame { aspect-ratio: 4 / 5; max-width: 100%; }
+
+  /* Faute de visuels de marque, chaque vente porte une plaque composée :
+     le nom en Gloock sur un ton choisi par catégorie. Zéro octet, zéro droit. */
+  .plate {
+    aspect-ratio: 4 / 5;
+    background: var(--chalk-deep);
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    position: relative;
+  }
+
+  .plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(37, 35, 31, 0.08);
+  }
+
+  /* Photographie publiée par la maison elle-même (og:image). Seules les
+     vraies images sont gardées : les bandeaux de logo rendaient moins bien
+     que la plaque composée, et c'est ce que publient la plupart des marques. */
+  .plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .plate span {
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+    line-height: 1.12;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .plate[data-ton="bijou"]   { background: #E3DCCD; }
+  .plate[data-ton="cuir"]    { background: #DED6C7; }
+  .plate[data-ton="parfum"]  { background: #EDE8DD; }
+  .plate[data-ton="optique"] { background: #E7E0D2; }
+  .plate[data-ton="maison"]  { background: #D9D1C1; }
+
+  /* bande pleine largeur : respiration entre les deux sections */
+  .band { margin: 0; }
+  .band img {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 32vw, 400px);
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+
+  /* ================= filtres ================= */
+
+  .filters {
+    padding: 26px var(--gutter);
+    border-bottom: var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 34px;
+  }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 26px; }
+
+  .seg button {
+    background: none;
+    border: 0;
+    padding: 0 0 4px;
+    cursor: pointer;
+    font-family: var(--ui);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+
+  .selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin-left: auto;
+  }
+
+  .field { display: flex; align-items: baseline; gap: 8px; }
+
+  .field label {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+  }
+
+  .field select {
+    font-family: var(--ui);
+    font-size: 0.8125rem;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--stone);
+    padding: 2px 16px 3px 0;
+    cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-45) 50%), linear-gradient(135deg, var(--ink-45) 50%, transparent 50%);
+    background-position: calc(100% - 6px) 60%, calc(100% - 2px) 60%;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+  }
+
+  .field select:focus { border-bottom-color: var(--bordeaux); outline: none; }
+
+  /* ================= sections ================= */
+
+  .section { padding: clamp(44px, 6vw, 76px) var(--gutter); }
+  .section + .section { border-top: var(--rule); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 34px;
+  }
+
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.008em;
+  }
+
+  .tally { color: var(--ink-45); font-variant-numeric: tabular-nums; }
+
+  .note {
+    margin: -22px 0 32px;
+    font-size: 0.8125rem;
+    color: var(--ink-45);
+    font-weight: 300;
+    max-width: 62ch;
+  }
+
+  /* ================= grille de ventes ================= */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(30px, 3.4vw, 50px) clamp(24px, 2.8vw, 44px);
+  }
+
+  /* Sans visuel, c'est le filet qui tient la grille — un index, pas des boîtes. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ink);
+    padding-top: 17px;
+    gap: 16px;
+  }
+
+  .card a.card-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .card-body { display: flex; flex-direction: column; gap: 7px; }
+
+  .status {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+  }
+
+  .status.now { color: var(--bordeaux); }
+
+  .card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.6875rem;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .meta { font-size: 0.8125rem; color: var(--ink-70); font-weight: 300; }
+  .meta .dates { color: var(--bordeaux); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .place { font-size: 0.8125rem; color: var(--ink-45); font-weight: 300; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 22px;
+    margin-top: 8px;
+  }
+
+  .see, .agenda summary {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+    transition: border-color .2s ease, color .2s ease;
+  }
+
+  .see {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .see:hover { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+
+  /* <details> porte l'ouverture : pas de script pour un menu de deux lignes. */
+  .agenda { position: relative; }
+
+  .agenda summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--ink-45);
+    border-bottom: 1px solid var(--stone-soft);
+    display: inline-block;
+  }
+
+  .agenda summary::-webkit-details-marker { display: none; }
+  .agenda summary::marker { content: ""; }
+  .agenda summary:hover,
+  .agenda[open] summary { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+
+  .agenda-menu {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    top: calc(100% + 9px);
+    min-width: 196px;
+    background: var(--chalk);
+    border: 1px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0;
+  }
+
+  .agenda-menu a {
+    text-decoration: none;
+    padding: 8px 15px;
+    font-size: 0.75rem;
+    color: var(--ink-70);
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .agenda-menu a:hover { background: var(--chalk-deep); color: var(--ink); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 48px 0;
+    text-align: center;
+    color: var(--ink-45);
+    font-family: var(--display);
+    font-size: 1.25rem;
+  }
+
+  /* ================= à venir ================= */
+
+  .upcoming { list-style: none; margin: 0; padding: 0; }
+
+  .upcoming li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto auto;
+    align-items: baseline;
+    gap: 6px 28px;
+    padding: 17px 0;
+    border-top: var(--rule);
+  }
+
+  .upcoming li:last-child { border-bottom: var(--rule); }
+
+  .u-date {
+    font-size: 0.8125rem;
+    color: var(--bordeaux);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .u-brand {
+    font-family: var(--display);
+    font-size: 1.1875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .u-type { font-size: 0.75rem; color: var(--ink-45); letter-spacing: 0.04em; }
+
+  /* ================= pied ================= */
+
+  .site-foot {
+    border-top: 1px solid var(--ink);
+    padding: clamp(44px, 6vw, 72px) var(--gutter) 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.4fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .foot-brand .wordmark { display: inline-block; margin-bottom: 14px; }
+  .foot-tag { font-family: var(--display); font-size: 1.1875rem; color: var(--ink-70); max-width: 22ch; line-height: 1.35; }
+
+  .foot-links { display: flex; flex-direction: column; gap: 11px; }
+
+  .foot-links a {
+    text-decoration: none;
+    color: var(--ink-70);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    transition: color .2s ease;
+  }
+
+  .foot-links a:hover { color: var(--bordeaux); }
+
+  .news p { margin: 0 0 14px; font-size: 0.8125rem; color: var(--ink-70); font-weight: 300; max-width: 34ch; }
+
+  .news form { display: flex; gap: 0; border-bottom: 1px solid var(--ink); max-width: 340px; }
+
+  .news input {
+    flex: 1;
+    border: 0;
+    background: none;
+    font-family: var(--ui);
+    font-size: 0.8125rem;
+    color: var(--ink);
+    padding: 7px 0;
+  }
+
+  .news input::placeholder { color: var(--ink-45); }
+  .news input:focus { outline: none; }
+
+  .news button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--ui);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 0 0 0 16px;
+    transition: color .2s ease;
+  }
+
+  .news button:hover { color: var(--bordeaux); }
+  .news .ack { margin: 12px 0 0; font-size: 0.75rem; color: var(--bordeaux); min-height: 1.2em; }
+
+  .colophon {
+    padding: 0 var(--gutter) 44px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+  }
+
+  /* ================= responsive ================= */
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .site-foot { grid-template-columns: 1fr 1fr; }
+    .news { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 760px) {
+    .burger { display: block; }
+    .nav, .head-top .search { display: none; }
+
+    .head-panel.open { display: flex; }
+    .head-panel .nav { display: flex; flex-direction: column; gap: 16px; }
+    .head-panel .search { display: flex; min-width: 0; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { order: 2; max-width: none; }
+    .hero .frame { order: 1; aspect-ratio: 3 / 4; }
+
+    .selects { margin-left: 0; }
+    .grid { grid-template-columns: 1fr; gap: 34px; }
+    .upcoming li { grid-template-columns: 1fr; }
+    .u-date { order: 2; }
+    .u-brand { order: 1; }
+    .u-type { order: 3; }
+    .site-foot { grid-template-columns: 1fr; gap: 34px; }
+  }
+</style>
+
+</head>
+<body>
+<p class="proto">Relevé du 28 novembre 2026 — les dates de clôture ne sont pas publiées par les organisateurs</p>
+
+<header class="site-head">
+  <div class="head-top">
+    <a class="wordmark" href="#"><img src="img/logo.png" alt="Vente Archives" width="1200" height="370"></a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#ventes" data-nav="paris">À Paris</a>
+      <a href="#ventes" data-nav="enligne">En ligne</a>
+      <a href="#ventes" data-nav="semaine">Cette semaine</a>
+      <a href="#marques">Les marques</a>
+    </nav>
+
+    <div class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="M15.5 15.5 L21 21"></path>
+      </svg>
+      <label class="sr" for="q-desk" hidden>Rechercher une marque</label>
+      <input id="q-desk" type="search" placeholder="Rechercher une maison" autocomplete="off">
+    </div>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="head-panel" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="head-panel" id="head-panel">
+    <nav class="nav" aria-label="Navigation mobile">
+      <a href="#ventes" data-nav="paris">À Paris</a>
+      <a href="#ventes" data-nav="enligne">En ligne</a>
+      <a href="#ventes" data-nav="semaine">Cette semaine</a>
+      <a href="#marques">Les marques</a>
+    </nav>
+    <div class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="M15.5 15.5 L21 21"></path>
+      </svg>
+      <input id="q-mob" type="search" placeholder="Rechercher une maison" autocomplete="off" aria-label="Rechercher une marque">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1><span>Les belles pièces.</span><span class="second">Les bonnes adresses.</span></h1>
+    <p>Toutes les ventes d'archives à Paris et en ligne, réunies au même endroit.</p>
+    <a class="cta" href="#ventes">Découvrir les ventes</a>
+  </div>
+  <div class="frame">
+    <img src="img/hero.jpg" alt="" width="1400" height="1750">
+  </div>
+</section>
+
+<div class="filters" id="filtres">
+  <div class="seg" role="group" aria-label="Filtrer par lieu">
+    <button type="button" data-scope="toutes" aria-pressed="true">Toutes les ventes</button>
+    <button type="button" data-scope="paris" aria-pressed="false">À Paris</button>
+    <button type="button" data-scope="enligne" aria-pressed="false">En ligne</button>
+    <button type="button" data-scope="semaine" aria-pressed="false">Cette semaine</button>
+  </div>
+
+  <div class="selects">
+    <div class="field">
+      <label for="f-date">Date</label>
+      <select id="f-date">
+        <option value="">Toutes</option>
+        <option value="7">7 jours</option>
+        <option value="14">14 jours</option>
+        <option value="30">30 jours</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-brand">Marque</label>
+      <select id="f-brand"><option value="">Toutes</option></select>
+    </div>
+    <div class="field">
+      <label for="f-cat">Catégorie</label>
+      <select id="f-cat"><option value="">Toutes</option></select>
+    </div>
+    <div class="field">
+      <label for="f-type">Type</label>
+      <select id="f-type">
+        <option value="">Tous</option>
+        <option value="boutique">Vente en boutique</option>
+        <option value="enligne">Vente en ligne</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="ventes">
+  <div class="section-head">
+    <h2>Les ventes du moment</h2>
+    <span class="tally label" id="tally"></span>
+  </div>
+  <p class="note">Les dates affichées sont les jours d'ouverture. Les organisateurs n'annoncent pas la clôture : ouvrez la page de la vente pour la connaître.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<figure class="band"><img src="img/bande.jpg" alt="" loading="lazy"></figure>
+
+<section class="section" id="marques">
+  <div class="section-head">
+    <h2>À venir</h2>
+    <span class="tally label" id="tally-up"></span>
+  </div>
+  <ul class="upcoming" id="upcoming"></ul>
+</section>
+
+<footer class="site-foot">
+  <div class="foot-brand">
+    <a class="wordmark" href="#"><img src="img/logo.png" alt="Vente Archives" width="1200" height="370"></a>
+    <p class="foot-tag">Le guide indépendant des ventes d'archives.</p>
+  </div>
+
+  <div class="foot-links">
+    <a href="mailto:bonjour@ventearchives.com">bonjour@ventearchives.com</a>
+    <a href="https://www.instagram.com/ventearchives" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
+  <div class="news">
+    <p>La lettre du vendredi : les ventes des dix jours qui suivent, avant tout le monde.</p>
+    <form id="news-form">
+      <label for="news-mail" hidden>Adresse email</label>
+      <input id="news-mail" type="email" placeholder="Votre adresse email" required autocomplete="email">
+      <button type="submit">S'inscrire</button>
+    </form>
+    <p class="ack" id="news-ack" role="status"></p>
+  </div>
+</footer>
+
+<p class="colophon">Vente Archives — Paris</p>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Médias : img/hero.jpg, img/bande.jpg, img/logo.png, et img/m-<id>.jpg
+     pour chaque vente qui porte une photographie. */
+
+  // La date du jour est lue à l'ouverture de la page, jamais figée : un statut
+  // « ouvre demain » qui date de l'avant-veille est pire que pas de statut.
+  var MAINTENANT = new Date();
+  var TODAY = new Date(MAINTENANT.getFullYear(), MAINTENANT.getMonth(), MAINTENANT.getDate());
+
+  /* ------------------------------------------------------------------
+     VENTES RÉELLES — relevées sur le calendrier Arlettie le 28/11/2026,
+     filtrées par marques.json. `end: null` quand la date de clôture
+     n'est pas publiée : elle n'est jamais déduite.
+     TON sert à teinter la plaque, il suit la catégorie.
+     ------------------------------------------------------------------ */
+  var TROCADERO = "Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ";
+
+  var SALES = [
+    { id:"issey", img:true,     brand:"Issey Miyake",    cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-25", end:null, address:"Bastille Design Center" },
+    { id:"frankie", img:true,   brand:"The Frankie Shop",cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-27", end:null, address:TROCADERO },
+    { id:"ogier", img:true,     brand:"Ogier 1948",      cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026" },
+    { id:"persee", img:true,    brand:"Persée",          cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-persee-112026" },
+    { id:"givenchy", img:true,  brand:"Givenchy",        cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-29", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-givenchy-online-112026" },
+    { id:"poiray", img:true,    brand:"Poiray",          cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-poiray-online-112026" },
+    { id:"iro",       brand:"IRO",             cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-iro-online-122026" },
+    { id:"tresse", img:true,    brand:"Tressé",          cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-01", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-tresse-online-122026" },
+    { id:"aninebing", img:true, brand:"Anine Bing",      cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-02", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-anine-bing-122026" },
+    { id:"kenzo", img:true,     brand:"Kenzo",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-04", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-kenzo-online-122026" },
+    { id:"dupont", img:true,    brand:"S.T. Dupont",     cat:"Maroquinerie",  ton:"cuir",    type:"enligne",  start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-st-dupont-online-122026" },
+    { id:"wang", img:true,      brand:"Alexander Wang",  cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-alexander-wang-online-122026" },
+    { id:"caovilla", img:true,  brand:"René Caovilla",   cat:"Chaussures",    ton:"cuir",    type:"enligne",  start:"2026-12-06", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-rene-caovilla-online-122026" },
+    { id:"ganni",     brand:"Ganni",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-ganni-online-122026" },
+    { id:"jomalone",  brand:"Jo Malone",       cat:"Parfum",        ton:"parfum",  type:"enligne",  start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-jo-malone-online-122026" },
+    { id:"marcjacobs",brand:"Marc Jacobs",     cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-07", end:null, address:TROCADERO },
+    { id:"thelios",   brand:"Thélios",         cat:"Lunettes",      ton:"optique", type:"enligne",  start:"2026-12-09", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-thelios-online-122026" },
+    { id:"baobab",    brand:"Baobab",          cat:"Parfum d'intérieur", ton:"maison", type:"boutique", start:"2026-12-10", end:null, address:TROCADERO },
+    { id:"pequignet", img:true, brand:"Pequignet",       cat:"Horlogerie",    ton:"bijou",   type:"boutique", start:"2026-12-10", end:null, address:TROCADERO },
+    { id:"burma",     brand:"Burma",           cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-12-11", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-burma-online-122026" },
+    { id:"jwa", img:true,       brand:"JW Anderson",     cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-14", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-jw-anderson-online-122026" },
+    { id:"toledano",  brand:"Sylvia Toledano", cat:"Bijoux",        ton:"bijou",   type:"enligne",  start:"2026-12-15", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-sylvia-toledano-online-122026" },
+    { id:"courreges", img:true, brand:"Courrèges",       cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-17", end:null, address:TROCADERO },
+    { id:"soeur",     brand:"Soeur",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-17", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-soeur-online-122026" },
+    { id:"farmrio",   brand:"Farm Rio",        cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-20", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-farm-rio-online-122026" },
+    { id:"perfect",   brand:"Perfect Moment",  cat:"Ski",           ton:"",        type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
+    { id:"toryburch", img:true, brand:"Tory Burch",      cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
+    { id:"agnelle", img:true,   brand:"Agnelle",         cat:"Ganterie",      ton:"cuir",    type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
+    { id:"oseree", img:true,    brand:"Oséree",          cat:"Bain",          ton:"",        type:"enligne",  start:"2026-12-21", end:null, link:"https://www.arlettie.com/fr/fr/sales/s52-oseree-online-122026" }
+  ];
+
+  /* ---------------------------- dates ---------------------------- */
+
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+              "août", "septembre", "octobre", "novembre", "décembre"];
+
+  function parse(s) {
+    var p = s.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+
+  function days(a, b) {
+    return Math.round((b - a) / 86400000);
+  }
+
+  function jour(d) { return d.getDate() + " " + MOIS[d.getMonth()] + " " + d.getFullYear(); }
+
+  function range(sale) {
+    var a = parse(sale.start);
+    if (!sale.end) { return "À partir du " + jour(a); }
+    var b = parse(sale.end);
+    if (sale.type === "enligne") {
+      return "Jusqu'au " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear();
+    }
+    if (a.getMonth() === b.getMonth()) {
+      return a.getDate() + " — " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear();
+    }
+    return a.getDate() + " " + MOIS[a.getMonth()] + " — " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear();
+  }
+
+  function shortRange(sale) {
+    var a = parse(sale.start);
+    if (!sale.end) { return a.getDate() + " " + MOIS[a.getMonth()].slice(0, 4) + "."; }
+    var b = parse(sale.end);
+    if (a.getMonth() === b.getMonth()) return a.getDate() + "—" + b.getDate() + " " + MOIS[b.getMonth()].slice(0, 4) + ".";
+    return a.getDate() + " " + MOIS[a.getMonth()].slice(0, 4) + ". — " + b.getDate() + " " + MOIS[b.getMonth()].slice(0, 4) + ".";
+  }
+
+  function status(sale) {
+    var a = parse(sale.start);
+    var d = days(TODAY, a);
+    if (d > 0) {
+      if (d === 1) return { text: "Ouvre demain", now: true };
+      return { text: "Ouvre le " + a.getDate() + " " + MOIS[a.getMonth()], now: false };
+    }
+    // Sans date de clôture publiée, on dit seulement depuis quand elle est ouverte.
+    if (!sale.end) {
+      if (d === 0) return { text: "Ouvre aujourd'hui", now: true };
+      return { text: "Ouverte depuis le " + a.getDate() + " " + MOIS[a.getMonth()], now: true };
+    }
+    var b = parse(sale.end);
+    if (days(TODAY, b) < 0) return { text: "Terminée", now: false };
+    if (days(TODAY, b) === 0) return { text: "Dernière journée", now: true };
+    return { text: "En cours", now: true };
+  }
+
+  /* -------------------------- agenda ---------------------------- */
+
+  function ymd(d) {
+    return d.getFullYear() +
+           ("0" + (d.getMonth() + 1)).slice(-2) +
+           ("0" + d.getDate()).slice(-2);
+  }
+
+  // Une vente court sur des journées entières ; la fin est exclusive
+  // dans l'iCalendar comme chez Google, d'où le +1 jour.
+  function bornes(sale) {
+    var fin = parse(sale.end || sale.start);
+    fin.setDate(fin.getDate() + 1);
+    return [ymd(parse(sale.start)), ymd(fin)];
+  }
+
+  function lieu(sale) {
+    return sale.type === "enligne" ? (sale.link || "En ligne") : sale.address;
+  }
+
+  function titre(sale) {
+    var quoi = sale.type === "enligne" ? "vente en ligne" : "vente en boutique";
+    return sale.brand + " — " + (sale.end ? quoi : "ouverture de la " + quoi);
+  }
+
+  function googleUrl(sale) {
+    var b = bornes(sale);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(titre(sale)) +
+      "&dates=" + b[0] + "/" + b[1] +
+      "&location=" + encodeURIComponent(lieu(sale)) +
+      "&details=" + encodeURIComponent("Repéré sur Vente Archives.");
+  }
+
+  function echappe(t) {
+    return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+                    .replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  }
+
+  function icsUrl(sale) {
+    var b = bornes(sale);
+    var lignes = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Vente Archives//FR",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:" + sale.id + "@ventearchives",
+      "DTSTAMP:" + ymd(TODAY) + "T090000Z",
+      "DTSTART;VALUE=DATE:" + b[0],
+      "DTEND;VALUE=DATE:" + b[1],
+      "SUMMARY:" + echappe(titre(sale)),
+      "LOCATION:" + echappe(lieu(sale)),
+      "DESCRIPTION:" + echappe("Repéré sur Vente Archives."),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    return "data:text/calendar;charset=utf-8," +
+           encodeURIComponent(lignes.join("\r\n"));
+  }
+
+  function agenda(sale) {
+    return '<details class="agenda">' +
+           '<summary>Ajouter à mon agenda</summary>' +
+           '<div class="agenda-menu">' +
+             '<a href="' + googleUrl(sale) + '" target="_blank" rel="noopener">Google Agenda</a>' +
+             '<a href="' + icsUrl(sale) + '" download="' + sale.id + '-vente-archives.ics">Apple, Outlook</a>' +
+           '</div></details>';
+  }
+
+  /* --------------------------- état ----------------------------- */
+
+  var state = { scope: "toutes", date: "", brand: "", cat: "", type: "", q: "" };
+
+  function matches(sale) {
+    var st = status(sale);
+    if (st.text === "Terminée") return false;
+
+    if (state.scope === "paris" && sale.type !== "boutique") return false;
+    if (state.scope === "enligne" && sale.type !== "enligne") return false;
+    if (state.scope === "semaine" && days(TODAY, parse(sale.start)) > 7) return false;
+
+    if (state.date && days(TODAY, parse(sale.start)) > +state.date) return false;
+    if (state.brand && sale.brand !== state.brand) return false;
+    if (state.cat && sale.cat !== state.cat) return false;
+    if (state.type && sale.type !== state.type) return false;
+
+    if (state.q) {
+      var hay = (sale.brand + " " + sale.cat + " " + (sale.address || "") + " " +
+                 (sale.type === "enligne" ? "vente en ligne" : "vente en boutique")).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+
+  /* --------------------------- rendu ---------------------------- */
+
+  var grid = document.getElementById("grid");
+  var tally = document.getElementById("tally");
+  var upList = document.getElementById("upcoming");
+  var tallyUp = document.getElementById("tally-up");
+
+  function card(sale) {
+    var st = status(sale);
+    var where = sale.type === "enligne" ? "En ligne" : sale.address;
+    var href = sale.link || "#";
+    var el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="plate"' + (sale.ton ? ' data-ton="' + sale.ton + '"' : '') + '>' +
+        (sale.img
+          ? '<img src="img/m-' + sale.id + '.jpg" alt="' + sale.brand + '" loading="lazy">'
+          : '<span>' + sale.brand + '</span>') +
+      '</div>' +
+      '<div class="card-body">' +
+        '<span class="status' + (st.now ? " now" : "") + '">' + st.text + '</span>' +
+        '<h3>' + sale.brand + '</h3>' +
+        '<span class="meta">' + (sale.type === "enligne" ? "Vente en ligne" : "Vente en boutique") +
+          ' · <span class="dates">' + range(sale) + '</span></span>' +
+        '<span class="place">' + where + '</span>' +
+        '<div class="actions">' +
+          '<a class="see" href="' + href + '">Voir la vente</a>' +
+          agenda(sale) +
+        '</div>' +
+      '</div>';
+    return el;
+  }
+
+  function render() {
+    var live = SALES.filter(matches);
+    var current = live.filter(function (s) { return days(TODAY, parse(s.start)) <= 7; });
+    var later = live.filter(function (s) { return days(TODAY, parse(s.start)) > 7; });
+
+    grid.innerHTML = "";
+    if (!current.length && !later.length) {
+      grid.innerHTML = '<p class="empty">Aucune vente ne correspond à cette recherche.</p>';
+    } else {
+      var shown = current.length ? current : later;
+      shown.forEach(function (s) { grid.appendChild(card(s)); });
+    }
+
+    var n = current.length ? current.length : later.length;
+    tally.textContent = n + (n > 1 ? " ventes" : " vente");
+
+    var rest = current.length ? later : [];
+    upList.innerHTML = "";
+    rest.forEach(function (s) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="u-date">' + shortRange(s) + '</span>' +
+        '<span class="u-brand">' + s.brand + '</span>' +
+        '<span class="u-type">' + (s.type === "enligne" ? "En ligne" : "Boutique") + ' · ' + s.cat + '</span>' +
+        agenda(s);
+      upList.appendChild(li);
+    });
+    tallyUp.textContent = rest.length + (rest.length > 1 ? " ventes" : " vente");
+  }
+
+  /* ------------------------- interactions ----------------------- */
+
+  function fill(sel, values) {
+    values.sort().forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+
+  fill(document.getElementById("f-brand"),
+       SALES.map(function (s) { return s.brand; })
+            .filter(function (v, i, a) { return a.indexOf(v) === i; }));
+
+  fill(document.getElementById("f-cat"),
+       SALES.map(function (s) { return s.cat; })
+            .filter(function (v, i, a) { return a.indexOf(v) === i; }));
+
+  var segButtons = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+
+  function setScope(scope) {
+    state.scope = scope;
+    segButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.scope === scope));
+    });
+    document.querySelectorAll(".nav a[data-nav]").forEach(function (a) {
+      a.setAttribute("aria-current", String(a.dataset.nav === scope));
+    });
+    render();
+  }
+
+  segButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setScope(b.dataset.scope); });
+  });
+
+  document.querySelectorAll(".nav a[data-nav]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      setScope(a.dataset.nav);
+      panel.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  [["f-date", "date"], ["f-brand", "brand"], ["f-cat", "cat"], ["f-type", "type"]]
+    .forEach(function (pair) {
+      document.getElementById(pair[0]).addEventListener("change", function (e) {
+        state[pair[1]] = e.target.value;
+        render();
+      });
+    });
+
+  function onSearch(e) {
+    state.q = e.target.value.trim().toLowerCase();
+    var other = e.target.id === "q-desk" ? "q-mob" : "q-desk";
+    document.getElementById(other).value = e.target.value;
+    render();
+  }
+
+  document.getElementById("q-desk").addEventListener("input", onSearch);
+  document.getElementById("q-mob").addEventListener("input", onSearch);
+
+  var burger = document.getElementById("burger");
+  var panel = document.getElementById("head-panel");
+
+  burger.addEventListener("click", function () {
+    var open = panel.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+
+  document.getElementById("news-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("news-ack").textContent =
+      "Merci — l'inscription ouvrira avec la première lettre.";
+    e.target.reset();
+  });
+
+  /* un seul menu d'agenda ouvert à la fois */
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".agenda[open]").forEach(function (d) {
+      if (!d.contains(e.target)) { d.removeAttribute("open"); }
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
