@@ -1,0 +1,382 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vente Archives//Calendrier des ventes//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vente Archives
+X-WR-CALDESC:Les ventes privées et d'archives des maisons de mode, sélec
+ tionnées pour vous.
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:jacquemus@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;TZID=Europe/Paris:20261202T070000
+DTEND;TZID=Europe/Paris:20261203T235900
+SUMMARY:Jacquemus — vente en ligne
+LOCATION:https://www.premiere.club/
+DESCRIPTION:Organisé par Première Repéré sur Vente Archives.
+URL:https://www.premiere.club/
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:issey@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Issey Miyake — vente en boutique
+LOCATION:Bastille Design Center
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:frankie@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:The Frankie Shop — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:ogier@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Ogier 1948 — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:persee@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Persée — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s48-persee-112026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s48-persee-112026
+CATEGORIES:Joaillerie
+END:VEVENT
+BEGIN:VEVENT
+UID:givenchy@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Givenchy — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s48-givenchy-online-112026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s48-givenchy-online-112026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:poiray@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Poiray — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s48-poiray-online-112026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s48-poiray-online-112026
+CATEGORIES:Joaillerie
+END:VEVENT
+BEGIN:VEVENT
+UID:iro@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:IRO — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-iro-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-iro-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:tresse@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Tressé — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-tresse-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-tresse-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:aninebing@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Anine Bing — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-anine-bing-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-anine-bing-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:kenzo@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Kenzo — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-kenzo-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-kenzo-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:dupont@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:S.T. Dupont — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-st-dupont-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-st-dupont-online-122026
+CATEGORIES:Maroquinerie
+END:VEVENT
+BEGIN:VEVENT
+UID:wang@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Alexander Wang — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-alexander-wang-online-12
+ 2026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-alexander-wang-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:caovilla@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:René Caovilla — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s49-rene-caovilla-online-122
+ 026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s49-rene-caovilla-online-122026
+CATEGORIES:Chaussures
+END:VEVENT
+BEGIN:VEVENT
+UID:ganni@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Ganni — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s50-ganni-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s50-ganni-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:jomalone@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Jo Malone — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s50-jo-malone-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s50-jo-malone-online-122026
+CATEGORIES:Parfum
+END:VEVENT
+BEGIN:VEVENT
+UID:marcjacobs@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Marc Jacobs — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:thelios@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Thélios — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s50-thelios-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s50-thelios-online-122026
+CATEGORIES:Lunettes
+END:VEVENT
+BEGIN:VEVENT
+UID:baobab@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Baobab — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Parfum d'intérieur
+END:VEVENT
+BEGIN:VEVENT
+UID:pequignet@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Pequignet — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Horlogerie
+END:VEVENT
+BEGIN:VEVENT
+UID:burma@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Burma — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s50-burma-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s50-burma-online-122026
+CATEGORIES:Joaillerie
+END:VEVENT
+BEGIN:VEVENT
+UID:jwa@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:JW Anderson — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s51-jw-anderson-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s51-jw-anderson-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:toledano@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Sylvia Toledano — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s50-sylvia-toledano-online-1
+ 22026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s50-sylvia-toledano-online-122026
+CATEGORIES:Bijoux
+END:VEVENT
+BEGIN:VEVENT
+UID:courreges@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Courrèges — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:soeur@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Soeur — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s51-soeur-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s51-soeur-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:farmrio@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Farm Rio — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s51-farm-rio-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s51-farm-rio-online-122026
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:perfect@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Perfect Moment — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Ski
+END:VEVENT
+BEGIN:VEVENT
+UID:toryburch@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Tory Burch — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Prêt-à-porter
+END:VEVENT
+BEGIN:VEVENT
+UID:agnelle@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Agnelle — vente en boutique
+LOCATION:Showroom Trocadéro — 17 avenue Raymond Poincaré\, Paris 16ᵉ
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+CATEGORIES:Ganterie
+END:VEVENT
+BEGIN:VEVENT
+UID:oseree@ventearchives.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Oséree — vente en ligne
+LOCATION:https://www.arlettie.com/fr/fr/sales/s52-oseree-online-122026
+DESCRIPTION:La date de clôture n'est pas publiée par l'organisateur. Rep
+ éré sur Vente Archives.
+URL:https://www.arlettie.com/fr/fr/sales/s52-oseree-online-122026
+CATEGORIES:Bain
+END:VEVENT
+END:VCALENDAR

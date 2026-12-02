@@ -633,6 +633,56 @@
 
   .u-type { font-size: 0.75rem; color: var(--ink-45); letter-spacing: 0.04em; }
 
+  /* ================= abonnement ================= */
+
+  .abo {
+    border-top: var(--rule);
+    padding: clamp(40px, 5vw, 64px) var(--gutter);
+    text-align: center;
+    background: var(--chalk-deep);
+  }
+
+  .abo-dit {
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    line-height: 1.2;
+    margin: 0 auto;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  .abo-liens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 14px 28px;
+    margin-top: 24px;
+  }
+
+  .abo-principal, .abo-second {
+    text-decoration: none;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .abo-principal { color: var(--ink); border-bottom: 1px solid var(--ink); }
+  .abo-principal:hover { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+  .abo-second { color: var(--ink-45); border-bottom: 1px solid var(--stone-soft); }
+  .abo-second:hover { color: var(--ink); border-bottom-color: var(--stone); }
+
+  .abo-note {
+    margin: 20px auto 0;
+    max-width: 44ch;
+    font-size: 0.8125rem;
+    font-weight: 300;
+    color: var(--ink-45);
+  }
+
   /* ================= pied ================= */
 
   .site-foot {
@@ -851,6 +901,15 @@
   <ul class="upcoming" id="upcoming"></ul>
 </section>
 
+<section class="abo">
+  <p class="abo-dit">Un seul abonnement, et chaque nouvelle vente arrive dans votre agenda.</p>
+  <div class="abo-liens">
+    <a class="abo-principal" href="webcal://ventearchives.com/ventes.ics">S'abonner au calendrier</a>
+    <a class="abo-second" href="ventes.ics" download>Télécharger le fichier</a>
+  </div>
+  <p class="abo-note">Compatible Apple Calendar, Google Agenda et Outlook. Les dates se mettent à jour toutes seules.</p>
+</section>
+
 <footer class="site-foot">
   <div class="foot-brand">
     <a class="wordmark" href="#"><img src="img/logo.png" alt="Vente Archives" width="1200" height="370"></a>
@@ -896,36 +955,36 @@
   var TROCADERO = "Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ";
 
   var SALES = [
-    { id:"jacquemus",  brand:"Jacquemus",       cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-02", end:"2026-12-03", ouvre:"7h00", ferme:"23h59", link:"https://www.premiere.club/", par:"Première" },
-    { id:"issey", img:true,     brand:"Issey Miyake",    cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-25", end:null, address:"Bastille Design Center" },
-    { id:"frankie", img:true,   brand:"The Frankie Shop",cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-27", end:null, address:TROCADERO },
-    { id:"ogier", img:true,     brand:"Ogier 1948",      cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026" },
-    { id:"persee", img:true,    brand:"Persée",          cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-persee-112026" },
-    { id:"givenchy", img:true,  brand:"Givenchy",        cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-29", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-givenchy-online-112026" },
-    { id:"poiray", img:true,    brand:"Poiray",          cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-poiray-online-112026" },
-    { id:"iro",       brand:"IRO",             cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-iro-online-122026" },
-    { id:"tresse", img:true,    brand:"Tressé",          cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-01", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-tresse-online-122026" },
-    { id:"aninebing", img:true, brand:"Anine Bing",      cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-02", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-anine-bing-122026" },
-    { id:"kenzo", img:true,     brand:"Kenzo",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-04", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-kenzo-online-122026" },
-    { id:"dupont", img:true,    brand:"S.T. Dupont",     cat:"Maroquinerie",  ton:"cuir",    type:"enligne",  start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-st-dupont-online-122026" },
-    { id:"wang", img:true,      brand:"Alexander Wang",  cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-alexander-wang-online-122026" },
-    { id:"caovilla", img:true,  brand:"René Caovilla",   cat:"Chaussures",    ton:"cuir",    type:"enligne",  start:"2026-12-06", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-rene-caovilla-online-122026" },
-    { id:"ganni",     brand:"Ganni",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-ganni-online-122026" },
-    { id:"jomalone",  brand:"Jo Malone",       cat:"Parfum",        ton:"parfum",  type:"enligne",  start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-jo-malone-online-122026" },
-    { id:"marcjacobs",brand:"Marc Jacobs",     cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-07", end:null, address:TROCADERO },
-    { id:"thelios",   brand:"Thélios",         cat:"Lunettes",      ton:"optique", type:"enligne",  start:"2026-12-09", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-thelios-online-122026" },
-    { id:"baobab",    brand:"Baobab",          cat:"Parfum d'intérieur", ton:"maison", type:"boutique", start:"2026-12-10", end:null, address:TROCADERO },
-    { id:"pequignet", img:true, brand:"Pequignet",       cat:"Horlogerie",    ton:"bijou",   type:"boutique", start:"2026-12-10", end:null, address:TROCADERO },
-    { id:"burma",     brand:"Burma",           cat:"Joaillerie",    ton:"bijou",   type:"enligne",  start:"2026-12-11", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-burma-online-122026" },
-    { id:"jwa", img:true,       brand:"JW Anderson",     cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-14", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-jw-anderson-online-122026" },
-    { id:"toledano",  brand:"Sylvia Toledano", cat:"Bijoux",        ton:"bijou",   type:"enligne",  start:"2026-12-15", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-sylvia-toledano-online-122026" },
-    { id:"courreges", img:true, brand:"Courrèges",       cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-17", end:null, address:TROCADERO },
-    { id:"soeur",     brand:"Soeur",           cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-17", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-soeur-online-122026" },
-    { id:"farmrio",   brand:"Farm Rio",        cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-20", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-farm-rio-online-122026" },
-    { id:"perfect",   brand:"Perfect Moment",  cat:"Ski",           ton:"",        type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
-    { id:"toryburch", img:true, brand:"Tory Burch",      cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
-    { id:"agnelle", img:true,   brand:"Agnelle",         cat:"Ganterie",      ton:"cuir",    type:"boutique", start:"2026-12-21", end:null, address:TROCADERO },
-    { id:"oseree", img:true,    brand:"Oséree",          cat:"Bain",          ton:"",        type:"enligne",  start:"2026-12-21", end:null, link:"https://www.arlettie.com/fr/fr/sales/s52-oseree-online-122026" }
+    { id:"jacquemus", brand:"Jacquemus", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-02", end:"2026-12-03", ouvre:"7h00", ferme:"23h59", link:"https://www.premiere.club/", par:"Première" },
+    { id:"issey", img:true, brand:"Issey Miyake", cat:"Prêt-à-porter", ton:"", type:"boutique", start:"2026-11-25", end:null, address:"Bastille Design Center" },
+    { id:"frankie", img:true, brand:"The Frankie Shop", cat:"Prêt-à-porter", ton:"", type:"boutique", start:"2026-11-27", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"ogier", img:true, brand:"Ogier 1948", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026" },
+    { id:"persee", img:true, brand:"Persée", cat:"Joaillerie", ton:"bijou", type:"enligne", start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-persee-112026" },
+    { id:"givenchy", img:true, brand:"Givenchy", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-11-29", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-givenchy-online-112026" },
+    { id:"poiray", img:true, brand:"Poiray", cat:"Joaillerie", ton:"bijou", type:"enligne", start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-poiray-online-112026" },
+    { id:"iro", brand:"IRO", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-11-30", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-iro-online-122026" },
+    { id:"tresse", img:true, brand:"Tressé", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-01", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-tresse-online-122026" },
+    { id:"aninebing", img:true, brand:"Anine Bing", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-02", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-anine-bing-122026" },
+    { id:"kenzo", img:true, brand:"Kenzo", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-04", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-kenzo-online-122026" },
+    { id:"dupont", img:true, brand:"S.T. Dupont", cat:"Maroquinerie", ton:"cuir", type:"enligne", start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-st-dupont-online-122026" },
+    { id:"wang", img:true, brand:"Alexander Wang", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-05", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-alexander-wang-online-122026" },
+    { id:"caovilla", img:true, brand:"René Caovilla", cat:"Chaussures", ton:"cuir", type:"enligne", start:"2026-12-06", end:null, link:"https://www.arlettie.com/fr/fr/sales/s49-rene-caovilla-online-122026" },
+    { id:"ganni", brand:"Ganni", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-ganni-online-122026" },
+    { id:"jomalone", brand:"Jo Malone", cat:"Parfum", ton:"parfum", type:"enligne", start:"2026-12-07", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-jo-malone-online-122026" },
+    { id:"marcjacobs", brand:"Marc Jacobs", cat:"Prêt-à-porter", ton:"", type:"boutique", start:"2026-12-07", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"thelios", brand:"Thélios", cat:"Lunettes", ton:"optique", type:"enligne", start:"2026-12-09", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-thelios-online-122026" },
+    { id:"baobab", brand:"Baobab", cat:"Parfum d'intérieur", ton:"maison", type:"boutique", start:"2026-12-10", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"pequignet", img:true, brand:"Pequignet", cat:"Horlogerie", ton:"bijou", type:"boutique", start:"2026-12-10", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"burma", brand:"Burma", cat:"Joaillerie", ton:"bijou", type:"enligne", start:"2026-12-11", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-burma-online-122026" },
+    { id:"jwa", img:true, brand:"JW Anderson", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-14", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-jw-anderson-online-122026" },
+    { id:"toledano", brand:"Sylvia Toledano", cat:"Bijoux", ton:"bijou", type:"enligne", start:"2026-12-15", end:null, link:"https://www.arlettie.com/fr/fr/sales/s50-sylvia-toledano-online-122026" },
+    { id:"courreges", img:true, brand:"Courrèges", cat:"Prêt-à-porter", ton:"", type:"boutique", start:"2026-12-17", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"soeur", brand:"Soeur", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-17", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-soeur-online-122026" },
+    { id:"farmrio", brand:"Farm Rio", cat:"Prêt-à-porter", ton:"", type:"enligne", start:"2026-12-20", end:null, link:"https://www.arlettie.com/fr/fr/sales/s51-farm-rio-online-122026" },
+    { id:"perfect", brand:"Perfect Moment", cat:"Ski", ton:"", type:"boutique", start:"2026-12-21", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"toryburch", img:true, brand:"Tory Burch", cat:"Prêt-à-porter", ton:"", type:"boutique", start:"2026-12-21", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"agnelle", img:true, brand:"Agnelle", cat:"Ganterie", ton:"cuir", type:"boutique", start:"2026-12-21", end:null, address:"Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ" },
+    { id:"oseree", img:true, brand:"Oséree", cat:"Bain", ton:"", type:"enligne", start:"2026-12-21", end:null, link:"https://www.arlettie.com/fr/fr/sales/s52-oseree-online-122026" }
   ];
 
   /* ---------------------------- dates ---------------------------- */
