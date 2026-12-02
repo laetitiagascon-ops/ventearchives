@@ -735,7 +735,7 @@
 
 </head>
 <body>
-<p class="proto">Relevé du 28 novembre 2026 — les dates de clôture ne sont pas publiées par les organisateurs</p>
+<p class="proto">Relevé les 28 novembre et 2 décembre 2026 — Arlettie ne publie pas ses dates de clôture, Première si</p>
 
 <header class="site-head">
   <div class="head-top">
@@ -896,6 +896,7 @@
   var TROCADERO = "Showroom Trocadéro — 17 avenue Raymond Poincaré, Paris 16ᵉ";
 
   var SALES = [
+    { id:"jacquemus",  brand:"Jacquemus",       cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-12-02", end:"2026-12-03", ouvre:"7h00", ferme:"23h59", link:"https://www.premiere.club/", par:"Première" },
     { id:"issey", img:true,     brand:"Issey Miyake",    cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-25", end:null, address:"Bastille Design Center" },
     { id:"frankie", img:true,   brand:"The Frankie Shop",cat:"Prêt-à-porter", ton:"",        type:"boutique", start:"2026-11-27", end:null, address:TROCADERO },
     { id:"ogier", img:true,     brand:"Ogier 1948",      cat:"Prêt-à-porter", ton:"",        type:"enligne",  start:"2026-11-28", end:null, link:"https://www.arlettie.com/fr/fr/sales/s48-ogier-1948-112026" },
@@ -947,6 +948,12 @@
     var a = parse(sale.start);
     if (!sale.end) { return "À partir du " + jour(a); }
     var b = parse(sale.end);
+    // Première publie les heures, Arlettie non : on ne les affiche que là
+    // où elles existent, jamais reconstituées.
+    if (sale.ouvre && sale.ferme) {
+      return "Du " + a.getDate() + " " + MOIS[a.getMonth()] + " à " + sale.ouvre +
+             " au " + b.getDate() + " " + MOIS[b.getMonth()] + " à " + sale.ferme;
+    }
     if (sale.type === "enligne") {
       return "Jusqu'au " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear();
     }
@@ -1114,7 +1121,8 @@
         '<h3>' + sale.brand + '</h3>' +
         '<span class="meta">' + (sale.type === "enligne" ? "Vente en ligne" : "Vente en boutique") +
           ' · <span class="dates">' + range(sale) + '</span></span>' +
-        '<span class="place">' + where + '</span>' +
+        '<span class="place">' + where +
+          (sale.par ? ' · ' + sale.par : '') + '</span>' +
         (function (c) {
           return '<span class="compte' + (c.urgent ? " urgent" : "") + '">' + c.texte + '</span>';
         })(decompte(sale)) +
